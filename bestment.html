@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bestment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0A0A0A;
+      --surface: #141414;
+      --border: #1E1E1E;
+      --border-hover: #2A2A2A;
+      --text: #F0F0F0;
+      --text-muted: #6B6B6B;
+      --text-dim: #4A4A4A;
+      --accent: #F5A623;
+      --accent-hover: #ffb733;
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─────────────────────────────────────────
+       SCREENS
+    ───────────────────────────────────────── */
+    .screen { display: none; }
+    .screen.active { display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* ─────────────────────────────────────────
+       LOGIN
+    ───────────────────────────────────────── */
+    #scr-login {
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      gap: 0;
+    }
+
+    .login-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 3.5rem;
+    }
+
+    .login-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .login-question {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+
+    .trivia-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .trivia-opt {
+      background: var(--surface);
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #C0C0C0;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .trivia-opt:hover { border-color: var(--accent); color: var(--text); }
+    .trivia-opt.correct { background: #1a2a14; border-color: #639922; color: #97C459; }
+    .trivia-opt.wrong   { background: #2a1414; border-color: #993333; color: #F09595; }
+
+    .trivia-feedback {
+      font-size: 13px;
+      min-height: 20px;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .btn-proceed {
+      background: var(--accent);
+      color: #0A0A0A;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 36px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: none;
+      margin: 0 auto;
+      transition: background 0.15s;
+    }
+    .btn-proceed:hover { background: var(--accent-hover); }
+
+    .login-streak {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2rem;
+    }
+    .login-streak span { color: var(--accent); font-weight: 500; }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    .app-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-bottom: 0.5px solid var(--border);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: var(--text); background: #1C1C1C; }
+
+    .nav-user {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 0.5px solid var(--border-hover);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* ─────────────────────────────────────────
+       PAGES
+    ───────────────────────────────────────── */
+    .page { display: none; padding: 1.75rem 1.5rem; flex: 1; max-width: 860px; margin: 0 auto; width: 100%; }
+    .page.active { display: block; }
+
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .page-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .page-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 600; color: var(--text);
+    }
+    .page-header i { font-size: 22px; color: var(--accent); }
+
+    /* ─────────────────────────────────────────
+       DASHBOARD
+    ───────────────────────────────────────── */
+    .dash-greeting { margin-bottom: 1.75rem; }
+    .dash-greeting h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 600; color: var(--text);
+    }
+    .dash-greeting p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 1.75rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .stat-card-icon { font-size: 20px; color: var(--accent); margin-bottom: 10px; }
+    .stat-card-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px; font-weight: 700; color: var(--text); line-height: 1;
+    }
+    .stat-card-lbl {
+      font-size: 11px; color: var(--text-dim); margin-top: 5px;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .module-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .module-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .module-card-icon { font-size: 22px; margin-bottom: 10px; color: var(--accent); }
+    .module-card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px;
+    }
+    .module-card-sub { font-size: 12px; color: var(--text-dim); }
+    .progress-bar { margin-top: 14px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+
+    /* ─────────────────────────────────────────
+       WORKOUT
+    ───────────────────────────────────────── */
+    .workout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .workout-item {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s;
+    }
+    .workout-item:hover { border-color: var(--border-hover); }
+    .workout-item.done { opacity: 0.4; }
+    .workout-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .workout-meta { font-size: 12px; color: var(--text-muted); }
+    .workout-sets { text-align: right; }
+    .workout-sets-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; font-weight: 700; color: var(--accent); display: block;
+    }
+    .workout-sets-lbl { font-size: 11px; color: var(--text-dim); }
+
+    .btn-add {
+      width: 100%;
+      background: var(--surface);
+      border: 0.5px dashed var(--border-hover);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: color 0.15s, border-color 0.15s;
+      margin-bottom: 1.25rem;
+    }
+    .btn-add:hover { color: var(--accent); border-color: var(--accent); }
+
+    .suggestion-box {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1rem 1.25rem;
+    }
+    .suggestion-box p { font-size: 13px; color: #8A8A8A; line-height: 1.7; margin-top: 6px; }
+
+    /* ─────────────────────────────────────────
+       SLEEP
+    ───────────────────────────────────────── */
+    .sleep-summary {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .sleep-duration {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px; font-weight: 700; color: var(--text);
+      letter-spacing: -2px; margin: 0.75rem 0 0.25rem;
+    }
+    .sleep-quality { font-size: 12px; color: var(--text-dim); }
+    .sleep-range {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin-top: 1rem; font-size: 14px; color: var(--text-muted);
+    }
+    .sleep-range strong { color: var(--text); font-size: 16px; }
+    .sleep-range i { color: var(--accent); }
+
+    .sleep-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+    }
+    .sleep-input-block {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .sleep-input-block label {
+      font-size: 11px; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      display: block; margin-bottom: 8px;
+    }
+    .time-input {
+      background: var(--bg);
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      padding: 8px 10px;
+      width: 100%;
+      color-scheme: dark;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .time-input:focus { border-color: var(--accent); }
+
+    .sleep-progress {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+    .sleep-bar-track {
+      height: 8px; background: var(--border);
+      border-radius: 4px; overflow: hidden; margin-top: 10px;
+    }
+    .sleep-bar-fill {
+      height: 100%; background: var(--accent);
+      border-radius: 4px; transition: width 0.4s ease;
+    }
+    .sleep-bar-labels {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--text-dim); margin-top: 6px;
+    }
+
+    /* ─────────────────────────────────────────
+       DIET
+    ───────────────────────────────────────── */
+    .diet-score-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .diet-ring-wrap { flex-shrink: 0; position: relative; width: 80px; height: 80px; }
+    .diet-ring-wrap svg { width: 80px; height: 80px; }
+    .diet-ring-val {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; font-weight: 700; color: var(--accent);
+    }
+    .diet-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px;
+    }
+    .diet-info p { font-size: 13px; color: var(--text-muted); }
+    .xp-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #1a1a08; border: 0.5px solid #3A3020;
+      border-radius: 20px; padding: 4px 12px;
+      font-size: 12px; color: var(--accent); font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 1.25rem;
+    }
+    .macro-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.875rem;
+      text-align: center;
+    }
+    .macro-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 700; color: var(--text);
+    }
+    .macro-lbl {
+      font-size: 11px; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px;
+    }
+    .macro-bar-track {
+      height: 3px; background: var(--border);
+      border-radius: 2px; overflow: hidden; margin-top: 10px;
+    }
+    .macro-bar-fill { height: 100%; border-radius: 2px; }
+
+    .meal-list { display: flex; flex-direction: column; gap: 8px; }
+    .meal-item {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.15s;
+    }
+    .meal-item:hover { border-color: var(--border-hover); }
+    .meal-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+    .meal-desc { font-size: 12px; color: var(--text-muted); }
+    .meal-kcal {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 600; color: var(--accent);
+    }
+
+    /* ─────────────────────────────────────────
+       MODALS
+    ───────────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #111;
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 400px;
+    }
+    .modal h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 1.25rem;
+    }
+    .modal-field { margin-bottom: 1rem; }
+    .modal-field label {
+      font-size: 11px; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      display: block; margin-bottom: 6px;
+    }
+    .modal-field input, .modal-field select {
+      width: 100%;
+      background: var(--bg);
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .modal-field input:focus, .modal-field select:focus { border-color: var(--accent); }
+    .modal-field select option { background: #111; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 1.25rem; }
+    .btn-primary {
+      flex: 1; background: var(--accent); color: #0A0A0A;
+      border: none; border-radius: var(--radius-sm);
+      padding: 10px; font-size: 14px; font-weight: 500;
+      font-family: 'Inter', sans-serif; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-cancel {
+      flex: 1; background: var(--surface); color: var(--text-muted);
+      border: 0.5px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px; font-size: 14px;
+      font-family: 'Inter', sans-serif; cursor: pointer;
+      transition: color 0.15s;
+    }
+    .btn-cancel:hover { color: var(--text); }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .stat-grid, .module-grid { grid-template-columns: 1fr 1fr; }
+      .workout-grid { grid-template-columns: 1fr; }
+      .macro-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-tabs .nav-tab { padding: 6px 8px; font-size: 12px; }
+      .sleep-duration { font-size: 36px; }
+    }
+    @media (max-width: 420px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .module-grid { grid-template-columns: 1fr; }
+      .trivia-options { grid-template-columns: 1fr; }
+      .nav-tabs .nav-tab { padding: 5px 6px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       LOGIN SCREEN
+  ══════════════════════════════════════ -->
+  <div id="scr-login" class="screen active">
+    <div class="login-logo">Bestment</div>
+
+    <div class="login-label">Daily question — answer to enter</div>
+    <div class="login-question" id="triviaQ"></div>
+
+    <div class="trivia-options" id="triviaOpts"></div>
+    <div class="trivia-feedback" id="triviaFeedback"></div>
+    <button class="btn-proceed" id="btnProceed" onclick="enterApp()">Enter Bestment →</button>
+
+    <div class="login-streak">Your streak: <span id="streakDisplay">0 days</span> 🔥</div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MAIN APP
+  ══════════════════════════════════════ -->
+  <div id="scr-main" class="screen">
+
+    <nav class="app-nav">
+      <div class="nav-logo">Best<span>ment</span></div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showPage('dash', this)">Overview</button>
+        <button class="nav-tab" onclick="showPage('workout', this)">Workout</button>
+        <button class="nav-tab" onclick="showPage('sleep', this)">Sleep</button>
+        <button class="nav-tab" onclick="showPage('diet', this)">Diet</button>
+      </div>
+      <div class="nav-user"><i class="ti ti-user" aria-label="Profile"></i></div>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <div id="page-dash" class="page active">
+      <div class="dash-greeting">
+        <h2 id="dashGreeting">Good morning.</h2>
+        <p id="dashDate"></p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-icon"><i class="ti ti-flame" aria-hidden="true"></i></div>
+          <div class="stat-card-val" id="statStreak">0</div>
+          <div class="stat-card-lbl">Day streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+          <div class="stat-card-val" id="statXP">0</div>
+          <div class="stat-card-lbl">Total XP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <div class="stat-card-val" id="statGoals">0/3</div>
+          <div class="stat-card-lbl">Goals met</div>
+        </div>
+      </div>
+
+      <div class="section-title">Your modules</div>
+      <div class="module-grid">
+        <div class="module-card" onclick="showPage('workout', document.querySelectorAll('.nav-tab')[1])">
+          <div class="module-card-icon"><i class="ti ti-barbell" aria-hidden="true"></i></div>
+          <div class="module-card-title">Workout</div>
+          <div class="module-card-sub" id="dashWorkoutSub">0 logged today</div>
+          <div class="progress-bar"><div class="progress-fill" id="dashWorkoutProg" style="width:0%"></div></div>
+        </div>
+        <div class="module-card" onclick="showPage('sleep', document.querySelectorAll('.nav-tab')[2])">
+          <div class="module-card-icon"><i class="ti ti-moon" aria-hidden="true"></i></div>
+          <div class="module-card-title">Sleep</div>
+          <div class="module-card-sub" id="dashSleepSub">No data yet</div>
+          <div class="progress-bar"><div class="progress-fill" id="dashSleepProg" style="width:0%"></div></div>
+        </div>
+        <div class="module-card" onclick="showPage('diet', document.querySelectorAll('.nav-tab')[3])">
+          <div class="module-card-icon"><i class="ti ti-salad" aria-hidden="true"></i></div>
+          <div class="module-card-title">Diet</div>
+          <div class="module-card-sub" id="dashDietSub">0 / 2100 kcal</div>
+          <div class="progress-bar"><div class="progress-fill" id="dashDietProg" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKOUT -->
+    <div id="page-workout" class="page">
+      <div class="page-header">
+        <i class="ti ti-barbell" aria-hidden="true"></i>
+        <h2>Workout</h2>
+      </div>
+
+      <div class="section-title" style="margin-bottom:10px">Logged exercises</div>
+      <div class="workout-grid" id="workoutList"></div>
+      <button class="btn-add" onclick="openWorkoutModal()">
+        <i class="ti ti-plus" aria-hidden="true"></i> Log exercise
+      </button>
+
+      <div class="suggestion-box">
+        <div class="section-title">AI suggestion</div>
+        <p id="workoutSuggestion">Log a few workouts and I'll start making personalized suggestions based on your patterns.</p>
+      </div>
+    </div>
+
+    <!-- SLEEP -->
+    <div id="page-sleep" class="page">
+      <div class="page-header">
+        <i class="ti ti-moon" aria-hidden="true"></i>
+        <h2>Sleep</h2>
+      </div>
+
+      <div class="sleep-summary">
+        <div class="section-title">Last night</div>
+        <div class="sleep-duration" id="sleepDurDisplay">—</div>
+        <div class="sleep-quality" id="sleepQuality">Enter your times below</div>
+        <div class="sleep-range">
+          <strong id="sleepBedDisplay">—</strong>
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <strong id="sleepWakeDisplay">—</strong>
+        </div>
+      </div>
+
+      <div class="sleep-inputs">
+        <div class="sleep-input-block">
+          <label>Bedtime</label>
+          <input type="time" class="time-input" id="inputBedtime" value="23:00" oninput="calcSleep()" />
+        </div>
+        <div class="sleep-input-block">
+          <label>Wake up</label>
+          <input type="time" class="time-input" id="inputWake" value="07:00" oninput="calcSleep()" />
+        </div>
+      </div>
+
+      <div class="sleep-progress">
+        <div class="section-title">Duration vs goal (8 hours)</div>
+        <div class="sleep-bar-track">
+          <div class="sleep-bar-fill" id="sleepBarFill" style="width:0%"></div>
+        </div>
+        <div class="sleep-bar-labels">
+          <span>0h</span>
+          <span id="sleepBarLabel">— / 8h</span>
+          <span>10h</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIET -->
+    <div id="page-diet" class="page">
+      <div class="page-header">
+        <i class="ti ti-salad" aria-hidden="true"></i>
+        <h2>Diet</h2>
+      </div>
+
+      <div class="diet-score-card">
+        <div class="diet-ring-wrap">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#1E1E1E" stroke-width="7"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#F5A623" stroke-width="7"
+              id="dietRingCircle"
+              stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"
+              transform="rotate(-90 40 40)"/>
+          </svg>
+          <div class="diet-ring-val" id="dietPct">0%</div>
+        </div>
+        <div class="diet-info">
+          <h3><span id="dietKcalDone">0</span> / <span id="dietKcalGoal">2100</span> kcal</h3>
+          <p id="dietKcalLeft">2100 kcal remaining</p>
+          <div class="xp-badge"><i class="ti ti-star" style="font-size:12px" aria-hidden="true"></i> <span id="dietXP">+0 XP today</span></div>
+        </div>
+      </div>
+
+      <div class="macro-grid">
+        <div class="macro-card">
+          <div class="macro-val" id="macroProtein">0g</div>
+          <div class="macro-lbl">Protein</div>
+          <div class="macro-bar-track"><div class="macro-bar-fill" id="macroProteinBar" style="width:0%;background:#639922;"></div></div>
+        </div>
+        <div class="macro-card">
+          <div class="macro-val" id="macroCarbs">0g</div>
+          <div class="macro-lbl">Carbs</div>
+          <div class="macro-bar-track"><div class="macro-bar-fill" id="macroCarbsBar" style="width:0%;background:#F5A623;"></div></div>
+        </div>
+        <div class="macro-card">
+          <div class="macro-val" id="macroFat">0g</div>
+          <div class="macro-lbl">Fat</div>
+          <div class="macro-bar-track"><div class="macro-bar-fill" id="macroFatBar" style="width:0%;background:#D85A30;"></div></div>
+        </div>
+      </div>
+
+      <div class="section-title">Today's meals</div>
+      <div class="meal-list" id="mealList"></div>
+      <button class="btn-add" onclick="openMealModal()" style="margin-top:10px">
+        <i class="ti ti-plus" aria-hidden="true"></i> Log meal
+      </button>
+    </div>
+
+  </div><!-- /scr-main -->
+
+  <!-- ══════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="workoutModal">
+    <div class="modal">
+      <h3>Log Exercise</h3>
+      <div class="modal-field">
+        <label>Exercise name</label>
+        <input type="text" id="wName" placeholder="e.g. Bench Press" />
+      </div>
+      <div class="modal-field">
+        <label>Muscle group</label>
+        <select id="wGroup">
+          <option value="Chest">Chest</option>
+          <option value="Back">Back</option>
+          <option value="Legs">Legs</option>
+          <option value="Shoulders">Shoulders</option>
+          <option value="Arms">Arms</option>
+          <option value="Core">Core</option>
+          <option value="Cardio">Cardio</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>Sets</label>
+        <input type="number" id="wSets" min="1" max="20" value="3" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('workoutModal')">Cancel</button>
+        <button class="btn-primary" onclick="logWorkout()">Log it</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="mealModal">
+    <div class="modal">
+      <h3>Log Meal</h3>
+      <div class="modal-field">
+        <label>Meal name</label>
+        <input type="text" id="mName" placeholder="e.g. Chicken rice bowl" />
+      </div>
+      <div class="modal-field">
+        <label>Calories (kcal)</label>
+        <input type="number" id="mKcal" min="0" max="5000" value="400" />
+      </div>
+      <div class="modal-field">
+        <label>Protein (g)</label>
+        <input type="number" id="mProtein" min="0" value="30" />
+      </div>
+      <div class="modal-field">
+        <label>Carbs (g)</label>
+        <input type="number" id="mCarbs" min="0" value="50" />
+      </div>
+      <div class="modal-field">
+        <label>Fat (g)</label>
+        <input type="number" id="mFat" min="0" value="15" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('mealModal')">Cancel</button>
+        <button class="btn-primary" onclick="logMeal()">Log it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════ -->
+  <script>
+
+    /* ── STATE ─────────────────────────── */
+    const KCAL_GOAL = 2100;
+    const SLEEP_GOAL_MINS = 480;
+
+    const state = loadState();
+
+    function defaultState() {
+      return {
+        streak: 0,
+        xp: 0,
+        lastLogin: null,
+        workouts: [],
+        meals: [],
+        sleepBed: '',
+        sleepWake: '',
+      };
+    }
+
+    function loadState() {
+      try {
+        const s = localStorage.getItem('bestment');
+        return s ? JSON.parse(s) : defaultState();
+      } catch { return defaultState(); }
+    }
+
+    function saveState() {
+      localStorage.setItem('bestment', JSON.stringify(state));
+    }
+
+    /* ── TRIVIA ─────────────────────────── */
+    const TRIVIA = [
+      { q: "Which organ produces insulin?", opts: ["Liver","Pancreas","Kidney","Spleen"], ans: 1 },
+      { q: "How many bones are in the adult human body?", opts: ["206","195","213","189"], ans: 0 },
+      { q: "What percentage of the human body is water?", opts: ["45–50%","55–65%","70–80%","30–40%"], ans: 1 },
+      { q: "Which vitamin is produced when skin is exposed to sunlight?", opts: ["Vitamin A","Vitamin C","Vitamin D","Vitamin K"], ans: 2 },
+      { q: "How many chambers does the human heart have?", opts: ["2","3","4","5"], ans: 2 },
+      { q: "What is the longest bone in the human body?", opts: ["Tibia","Femur","Humerus","Radius"], ans: 1 },
+      { q: "Approximately how many muscles are in the human body?", opts: ["206","450","650","800"], ans: 2 },
+      { q: "Which element makes up most of Earth's atmosphere?", opts: ["Oxygen","Carbon dioxide","Argon","Nitrogen"], ans: 3 },
+      { q: "In what year did the first iPhone launch?", opts: ["2005","2006","2007","2008"], ans: 2 },
+      { q: "What is the powerhouse of the cell?", opts: ["Nucleus","Ribosome","Mitochondria","Golgi body"], ans: 2 },
+      { q: "How many hours of sleep do adults need per night?", opts: ["5–6h","6–7h","7–9h","9–11h"], ans: 2 },
+      { q: "Which macronutrient provides 9 calories per gram?", opts: ["Protein","Carbohydrates","Fat","Fiber"], ans: 2 },
+      { q: "What does REM stand for in sleep science?", opts: ["Resting Eye Movement","Rapid Eye Movement","Rhythmic Eye Motion","Regulated Eye Mode"], ans: 1 },
+      { q: "How many steps per day is often recommended for basic health?", opts: ["3,000","5,000","10,000","15,000"], ans: 2 },
+      { q: "Which country invented the Olympic Games?", opts: ["Rome","Egypt","Greece","Persia"], ans: 2 },
+    ];
+
+    function initTrivia() {
+      const today = new Date().toDateString();
+      const lastLogin = state.lastLogin;
+
+      // Update streak
+      if (lastLogin) {
+        const last = new Date(lastLogin);
+        const diff = Math.floor((new Date() - last) / 86400000);
+        if (diff === 1) state.streak++;
+        else if (diff > 1) state.streak = 1;
+      } else {
+        state.streak = 1;
+      }
+      state.lastLogin = today;
+      saveState();
+
+      document.getElementById('streakDisplay').textContent = state.streak + ' day' + (state.streak !== 1 ? 's' : '');
+
+      const q = TRIVIA[Math.floor(Math.random() * TRIVIA.length)];
+      document.getElementById('triviaQ').textContent = q.q;
+
+      const opts = document.getElementById('triviaOpts');
+      let answered = false;
+
+      q.opts.forEach((o, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'trivia-opt';
+        btn.textContent = o;
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          const fb = document.getElementById('triviaFeedback');
+          const proceed = document.getElementById('btnProceed');
+          if (i === q.ans) {
+            btn.classList.add('correct');
+            fb.textContent = 'Correct! +10 XP earned.';
+            fb.style.color = '#97C459';
+            state.xp += 10;
+            saveState();
+          } else {
+            btn.classList.add('wrong');
+            opts.querySelectorAll('.trivia-opt')[q.ans].classList.add('correct');
+            fb.textContent = 'Not quite — but now you know!';
+            fb.style.color = '#F09595';
+          }
+          proceed.style.display = 'block';
+        };
+        opts.appendChild(btn);
+      });
+    }
+
+    function enterApp() {
+      document.getElementById('scr-login').classList.remove('active');
+      document.getElementById('scr-main').classList.add('active');
+      initApp();
+    }
+
+    /* ── APP INIT ───────────────────────── */
+    function initApp() {
+      initDashboard();
+      renderWorkouts();
+      initSleep();
+      renderMeals();
+      updateDietUI();
+    }
+
+    /* ── DASHBOARD ──────────────────────── */
+    function initDashboard() {
+      const now = new Date();
+      const h = now.getHours();
+      const greeting = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      document.getElementById('dashGreeting').textContent = greeting + '.';
+      document.getElementById('dashDate').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' }) + ' · All modules active';
+
+      document.getElementById('statStreak').textContent = state.streak;
+      document.getElementById('statXP').textContent = state.xp.toLocaleString();
+
+      // Goals: workout logged, sleep logged, diet >= 50%
+      let goals = 0;
+      if (state.workouts.length > 0) goals++;
+      if (state.sleepBed && state.sleepWake) goals++;
+      const kcalDone = state.meals.reduce((s, m) => s + m.kcal, 0);
+      if (kcalDone / KCAL_GOAL >= 0.5) goals++;
+      document.getElementById('statGoals').textContent = goals + '/3';
+
+      // Module summaries
+      document.getElementById('dashWorkoutSub').textContent = state.workouts.length + ' exercise' + (state.workouts.length !== 1 ? 's' : '') + ' logged';
+      document.getElementById('dashWorkoutProg').style.width = Math.min(100, (state.workouts.length / 4) * 100) + '%';
+
+      if (state.sleepBed && state.sleepWake) {
+        const dur = getSleepMins(state.sleepBed, state.sleepWake);
+        const h2 = Math.floor(dur / 60), m2 = dur % 60;
+        document.getElementById('dashSleepSub').textContent = h2 + 'h ' + m2 + 'm last night';
+        document.getElementById('dashSleepProg').style.width = Math.min(100, Math.round((dur / SLEEP_GOAL_MINS) * 100)) + '%';
+      }
+
+      const pct = Math.min(100, Math.round((kcalDone / KCAL_GOAL) * 100));
+      document.getElementById('dashDietSub').textContent = kcalDone + ' / ' + KCAL_GOAL + ' kcal';
+      document.getElementById('dashDietProg').style.width = pct + '%';
+    }
+
+    /* ── NAVIGATION ─────────────────────── */
+    function showPage(id, tabEl) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      tabEl.classList.add('active');
+      if (id === 'dash') initDashboard();
+    }
+
+    /* ── WORKOUT ────────────────────────── */
+    function renderWorkouts() {
+      const list = document.getElementById('workoutList');
+      list.innerHTML = '';
+      if (state.workouts.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-dim);font-size:13px;grid-column:1/-1;padding:0.5rem 0">No exercises logged yet. Hit the button below to start.</p>';
+      } else {
+        state.workouts.forEach((w, i) => {
+          list.innerHTML += `
+            <div class="workout-item">
+              <div>
+                <div class="workout-name">${esc(w.name)}</div>
+                <div class="workout-meta">${esc(w.group)}</div>
+              </div>
+              <div class="workout-sets">
+                <span class="workout-sets-num">${w.sets}</span>
+                <span class="workout-sets-lbl">sets</span>
+              </div>
+            </div>`;
+        });
+      }
+      updateWorkoutSuggestion();
+    }
+
+    function updateWorkoutSuggestion() {
+      const el = document.getElementById('workoutSuggestion');
+      const n = state.workouts.length;
+      if (n === 0) { el.textContent = 'Log a few workouts and I\'ll start making personalized suggestions based on your patterns.'; return; }
+      const groups = state.workouts.map(w => w.group);
+      const counts = {};
+      groups.forEach(g => counts[g] = (counts[g] || 0) + 1);
+      const sorted = Object.entries(counts).sort((a,b) => b[1]-a[1]);
+      const top = sorted[0][0];
+      const suggestions = {
+        Chest: 'You\'re hitting chest a lot — make sure to balance with back exercises to avoid posture issues.',
+        Back: 'Solid back work logged. Consider adding face pulls or reverse flies to protect your rotator cuffs.',
+        Legs: 'Strong leg focus. Add calf raises if you haven\'t — they\'re easy to skip but matter.',
+        Shoulders: 'Overhead volume is building up. Warm up your rotator cuffs before pressing to stay injury-free.',
+        Arms: 'Arm isolation is good for aesthetics. Don\'t neglect compound lifts as the base.',
+        Core: 'Core training is great. Pair it with hip flexor stretches for full midsection health.',
+        Cardio: 'Good cardio habit forming. Mix steady-state and intervals for the best results.',
+      };
+      el.textContent = suggestions[top] || 'Keep logging to get personalized suggestions.';
+    }
+
+    function openWorkoutModal() {
+      document.getElementById('workoutModal').classList.add('active');
+      document.getElementById('wName').focus();
+    }
+
+    function logWorkout() {
+      const name = document.getElementById('wName').value.trim();
+      const group = document.getElementById('wGroup').value;
+      const sets = parseInt(document.getElementById('wSets').value) || 3;
+      if (!name) { document.getElementById('wName').focus(); return; }
+      state.workouts.push({ name, group, sets });
+      state.xp += 20;
+      saveState();
+      closeModal('workoutModal');
+      renderWorkouts();
+      document.getElementById('wName').value = '';
+    }
+
+    /* ── SLEEP ──────────────────────────── */
+    function initSleep() {
+      if (state.sleepBed) document.getElementById('inputBedtime').value = state.sleepBed;
+      if (state.sleepWake) document.getElementById('inputWake').value = state.sleepWake;
+      if (state.sleepBed && state.sleepWake) calcSleep();
+    }
+
+    function getSleepMins(bed, wake) {
+      const [bh, bm] = bed.split(':').map(Number);
+      const [wh, wm] = wake.split(':').map(Number);
+      let bedM = bh * 60 + bm;
+      let wakeM = wh * 60 + wm;
+      if (wakeM <= bedM) wakeM += 1440;
+      return wakeM - bedM;
+    }
+
+    function fmtAMPM(t) {
+      const [h, m] = t.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const hh = h % 12 === 0 ? 12 : h % 12;
+      return hh + ':' + String(m).padStart(2, '0') + ' ' + ampm;
+    }
+
+    function calcSleep() {
+      const bed = document.getElementById('inputBedtime').value;
+      const wake = document.getElementById('inputWake').value;
+      if (!bed || !wake) return;
+      state.sleepBed = bed;
+      state.sleepWake = wake;
+      saveState();
+
+      const dur = getSleepMins(bed, wake);
+      const h = Math.floor(dur / 60), m = dur % 60;
+      document.getElementById('sleepDurDisplay').textContent = h + 'h ' + m + 'm';
+      document.getElementById('sleepBedDisplay').textContent = fmtAMPM(bed);
+      document.getElementById('sleepWakeDisplay').textContent = fmtAMPM(wake);
+
+      let quality = 'Poor';
+      if (dur >= 420) quality = 'Fair';
+      if (dur >= 480) quality = 'Good';
+      if (dur >= 510) quality = 'Great';
+      document.getElementById('sleepQuality').textContent = 'Quality: ' + quality;
+
+      const pct = Math.min(100, Math.round((dur / SLEEP_GOAL_MINS) * 100));
+      document.getElementById('sleepBarFill').style.width = pct + '%';
+      document.getElementById('sleepBarLabel').textContent = h + 'h ' + m + 'm / 8h';
+    }
+
+    /* ── DIET ───────────────────────────── */
+    function renderMeals() {
+      const list = document.getElementById('mealList');
+      list.innerHTML = '';
+      if (state.meals.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-dim);font-size:13px;padding:0.5rem 0">No meals logged yet.</p>';
+      } else {
+        state.meals.forEach((meal, i) => {
+          list.innerHTML += `
+            <div class="meal-item">
+              <div>
+                <div class="meal-name">${esc(meal.name)}</div>
+                <div class="meal-desc">${meal.protein}g protein · ${meal.carbs}g carbs · ${meal.fat}g fat</div>
+              </div>
+              <div class="meal-kcal">${meal.kcal} kcal</div>
+            </div>`;
+        });
+      }
+      updateDietUI();
+    }
+
+    function updateDietUI() {
+      const kcalDone = state.meals.reduce((s, m) => s + m.kcal, 0);
+      const protein = state.meals.reduce((s, m) => s + m.protein, 0);
+      const carbs = state.meals.reduce((s, m) => s + m.carbs, 0);
+      const fat = state.meals.reduce((s, m) => s + m.fat, 0);
+
+      const pct = Math.min(100, Math.round((kcalDone / KCAL_GOAL) * 100));
+      document.getElementById('dietKcalDone').textContent = kcalDone;
+      document.getElementById('dietKcalGoal').textContent = KCAL_GOAL;
+      document.getElementById('dietKcalLeft').textContent = Math.max(0, KCAL_GOAL - kcalDone) + ' kcal remaining';
+      document.getElementById('dietPct').textContent = pct + '%';
+      document.getElementById('dietXP').textContent = '+' + state.meals.length * 15 + ' XP today';
+
+      // Ring (circumference = 201)
+      const offset = 201 - (201 * pct / 100);
+      document.getElementById('dietRingCircle').setAttribute('stroke-dashoffset', Math.round(offset));
+
+      document.getElementById('macroProtein').textContent = protein + 'g';
+      document.getElementById('macroCarbs').textContent = carbs + 'g';
+      document.getElementById('macroFat').textContent = fat + 'g';
+
+      const PROTEIN_GOAL = 160, CARBS_GOAL = 250, FAT_GOAL = 70;
+      document.getElementById('macroProteinBar').style.width = Math.min(100, Math.round((protein/PROTEIN_GOAL)*100)) + '%';
+      document.getElementById('macroCarbsBar').style.width = Math.min(100, Math.round((carbs/CARBS_GOAL)*100)) + '%';
+      document.getElementById('macroFatBar').style.width = Math.min(100, Math.round((fat/FAT_GOAL)*100)) + '%';
+    }
+
+    function openMealModal() {
+      document.getElementById('mealModal').classList.add('active');
+      document.getElementById('mName').focus();
+    }
+
+    function logMeal() {
+      const name = document.getElementById('mName').value.trim();
+      const kcal = parseInt(document.getElementById('mKcal').value) || 0;
+      const protein = parseInt(document.getElementById('mProtein').value) || 0;
+      const carbs = parseInt(document.getElementById('mCarbs').value) || 0;
+      const fat = parseInt(document.getElementById('mFat').value) || 0;
+      if (!name) { document.getElementById('mName').focus(); return; }
+      state.meals.push({ name, kcal, protein, carbs, fat });
+      state.xp += 15;
+      saveState();
+      closeModal('mealModal');
+      renderMeals();
+      document.getElementById('mName').value = '';
+    }
+
+    /* ── MODALS ─────────────────────────── */
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+    });
+
+    /* ── UTILS ──────────────────────────── */
+    function esc(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    /* ── BOOT ───────────────────────────── */
+    initTrivia();
+
+  </script>
+</body>
+</html>
